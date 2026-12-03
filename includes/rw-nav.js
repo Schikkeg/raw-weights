@@ -109,8 +109,9 @@
           {
             heading: 'Recent Builds',
             items: [
-              { label: 'Unslop',          url: '/usecase/unslop.html',                desc: 'Daily AI video feed that shows its evidence', badge: 'New' },
-              { label: 'Debrief',          url: '/usecase/debrief.html',               desc: 'Conference memory & networking intelligence', badge: 'New' },
+              { label: 'HN Radar',          url: '/hn-jobs/index.html',                desc: 'Who is hiring, searchable', badge: 'New' },
+              { label: 'Unslop',          url: '/usecase/unslop.html',                desc: 'Daily AI video feed that shows its evidence' },
+              { label: 'Debrief',          url: '/usecase/debrief.html',               desc: 'Conference memory & networking intelligence' },
               { label: 'ClaimLens',        url: '/usecase/claimlens.html',             desc: '3-agent fact-checker pipeline' },
               { label: 'TrustLens',        url: '/usecase/trustlens.html',             desc: 'AI vendor trust scorer' },
               { label: 'Plumber Lab',      url: '/usecase/plumber-lab.html',           desc: 'Pipeline security, visualized' },
