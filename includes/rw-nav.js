@@ -140,7 +140,8 @@
           }
         ]
       },
-      { id: 'unslop', label: 'Unslop', url: '/unslop.html', badge: 'New' },
+      { id: 'hn-jobs', label: 'HN Radar', url: '/hn-jobs/index.html', badge: 'New' },
+      { id: 'unslop', label: 'Unslop', url: '/unslop.html'  },
       { id: 'blog', label: 'Blog', url: '/blog.html' }
     ],
     cta: { label: 'How It Started', url: '/how-it-started.html' }
