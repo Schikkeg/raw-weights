@@ -16,6 +16,15 @@
   window.SITE_CONTENT = {
     articles: [
       {
+        title: "How Pharmacy Pricing Actually Works",
+        excerpt: "Follow one prescription from your doctor to the pharmacy counter. PBMs, Reject 75, U&C prices, CMS NADAC and cash options in plain English, with an interactive walkthrough.",
+        date: "Dec 5, 2026",
+        image: "./images/how-pharmacy-pricing-works-og.png",
+        type: "Blog",
+        link: "https://rawweights.com/blog/how-pharmacy-pricing-works.html",
+        linkedin: null
+      },
+      {
         title: ">Show your factory | HN Radar ",
         excerpt: "Watch the same change go through a software factory with and without a gate. Real numbers from the HN Radar build, Qodo hackathon Day 15.",
         date: "Nov 20, 2026",
