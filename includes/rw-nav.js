@@ -140,8 +140,15 @@
           }
         ]
       },
-      { id: 'hn-jobs', label: 'HN Radar', url: '/hn-jobs/index.html', badge: 'New' },
-      { id: 'unslop', label: 'Unslop', url: '/unslop.html'  },
+      {
+        id: 'live-builds',
+        label: 'Live Builds',
+        items: [
+          { label: 'HN Radar',  url: '/hn-jobs/index.html',   desc: 'Who is hiring on Hacker News, searchable', badge: 'New' },
+          { label: 'Unslop',    url: '/unslop.html',          desc: 'Daily AI video feed that shows its evidence' },
+          { label: 'RxReality', url: '/rx-reality/index.html', desc: 'Check what a prescription really costs', badge: 'New' }
+        ]
+      },
       { id: 'blog', label: 'Blog', url: '/blog.html' }
     ],
     cta: { label: 'How It Started', url: '/how-it-started.html' }
