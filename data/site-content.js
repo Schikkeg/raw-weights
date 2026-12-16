@@ -16,13 +16,22 @@
   window.SITE_CONTENT = {
     articles: [
       {
+        title: "Plan B Kit: Every Repair Guide Assumes the Job Goes Right",
+        excerpt: "Plan B Kit: photograph a home repair and get the tools, what usually goes wrong halfway, the cheap rescue tool to buy on the same trip, and when to stop and call a pro. The idea, the build, and the three bugs that hid behind each other.",
+        date: "Dec 17, 2026",
+        image: "./images/plan-b-kit/og.jpg",
+        type: "Usecase",
+        link: "https://rawweights.com/usecase/plan-b-kit.html",
+        linkedin: null
+      },
+      {
         title: "How Pharmacy Pricing Actually Works",
         excerpt: "Follow one prescription from your doctor to the pharmacy counter. PBMs, Reject 75, U&C prices, CMS NADAC and cash options in plain English, with an interactive walkthrough.",
         date: "Dec 5, 2026",
         image: "./images/how-pharmacy-pricing-works-og.png",
         type: "Blog",
         link: "https://rawweights.com/blog/how-pharmacy-pricing-works.html",
-        linkedin: null
+        linkedin: "https://www.linkedin.com/posts/shamhc_healthcare-prescriptions-buildinpublic-ugcPost-7535267450603421696-2Ut6/"
       },
       {
         title: ">Show your factory | HN Radar ",

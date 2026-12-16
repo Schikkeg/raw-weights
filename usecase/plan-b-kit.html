@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<!--
+  Plan B Kit write-up. Built from _private/templates/feature-post.html (2-column hero, inline video, TOC, playground).
+  Voice: _private/rawskills/skill-blog-post.md. Structure: _private/rawskills/skill-blog-page.md.
+  VIDEO PLACEHOLDER: drop the recorded demo at images/videos/plan-b-kit-demo.mp4 and a poster at images/plan-b-kit/poster.jpg.
+  Until the file exists the hero shows the placeholder card automatically. Script: plan-b-kit/_private/DEMO-SCRIPT.md.
+  Playground data (EX[]) is copied from plan-b-kit/app/knowledge/jobs.json (drafts, not yet human-verified).
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan B Kit: Every Repair Guide Assumes the Job Goes Right | RawWeights</title>
+  <meta name="description" content="Plan B Kit: photograph a home repair and get the tools, what usually goes wrong halfway, the cheap rescue tool to buy on the same trip, and when to stop and call a pro. The idea, the build, and the three bugs that hid behind each other.">
+  <meta name="author" content="RawWeights">
+  <link rel="canonical" href="https://rawweights.com/usecase/plan-b-kit.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rawweights.com/usecase/plan-b-kit.html">
+  <meta property="og:title" content="Plan B Kit: Every Repair Guide Assumes the Job Goes Right">
+  <meta property="og:description" content="Photograph a repair. Get what goes wrong halfway and the cheap tool that rescues it. Built in a week on Fetch.ai and Nebius.">
+  <meta property="og:image" content="https://rawweights.com/images/plan-b-kit/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rawweights.com/images/plan-b-kit/og.jpg">
+
+  <!-- Theme: runs before render to prevent flash -->
+  <script>(function(){var t=localStorage.getItem('rw-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);document.documentElement.classList.add('rw-no-transition');setTimeout(function(){document.documentElement.classList.remove('rw-no-transition');},50);})();</script>
+
+  <link rel="stylesheet" href="../includes/brand.css">
+  <script type="text/javascript" async src="../includes/analytics.js"></script>
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","headline":"Plan B Kit: Every Repair Guide Assumes the Job Goes Right",
+   "description":"A home-repair helper that plans for what goes wrong mid-job, and tells you when to call a pro.",
+   "image":"https://rawweights.com/images/plan-b-kit/og.jpg","datePublished":"2026-12-14","author":{"@type":"Person","name":"Sham Sundar HC"},
+   "publisher":{"@type":"Organization","name":"RawWeights","url":"https://rawweights.com/"},
+   "mainEntityOfPage":"https://rawweights.com/usecase/plan-b-kit.html"}
+  </script>
+
+  <style>
+    html,body{max-width:100%;overflow-x:clip}*{overflow-wrap:anywhere}
+
+    /* ── Hero (dark in both themes) ───────────────── */
+    .pb-hero{background:linear-gradient(160deg,#0a0e1a 0%,#160e28 45%,#0a1530 100%);padding:4.2rem 1.5rem 3.8rem;position:relative;overflow:hidden}
+    .pb-hero::before{content:'';position:absolute;top:-30%;right:-8%;width:560px;height:560px;background:radial-gradient(circle,rgba(249,115,22,.22),transparent 65%);pointer-events:none}
+    .pb-hero::after{content:'';position:absolute;bottom:-25%;left:-4%;width:460px;height:460px;background:radial-gradient(circle,rgba(20,184,166,.15),transparent 65%);pointer-events:none}
+    .pb-hero-inner{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center;position:relative;z-index:1}
+    .pb-label{display:inline-flex;align-items:center;gap:.45rem;font-size:.72rem;font-family:var(--rw-font-mono);text-transform:uppercase;letter-spacing:.1em;color:#fb923c;background:rgba(249,115,22,.14);border:1px solid rgba(249,115,22,.32);border-radius:99px;padding:.28rem .85rem;margin-bottom:1.1rem}
+    .pb-pulse{width:7px;height:7px;background:#fb923c;border-radius:50%;box-shadow:0 0 10px #fb923c;animation:pb-pulse 2s infinite}
+    @keyframes pb-pulse{50%{opacity:.35;transform:scale(.7)}}
+    .pb-hero h1{font-family:var(--rw-font-display);font-size:clamp(1.9rem,3.7vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.07;text-wrap:balance;margin-bottom:.9rem;color:#f0f4ff}
+    .pb-hero h1 em{font-style:normal;color:#fb923c}
+    .pb-hero p{font-size:1rem;color:rgba(240,244,255,.76);line-height:1.65;margin-bottom:.5rem}
+    .pb-badges{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.05rem 0 .2rem}
+    .pb-badges span{font-size:.72rem;font-weight:600;color:rgba(240,244,255,.85);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:.26rem .7rem}
+    .pb-hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem}
+    .pb-btn{font-family:var(--rw-font-display);font-weight:700;font-size:.86rem;padding:.65rem 1.2rem;border-radius:99px;text-decoration:none;transition:all .15s;display:inline-block}
+    .pb-btn.pri{background:#f97316;color:#fff;box-shadow:0 6px 20px rgba(249,115,22,.3)}.pb-btn.pri:hover{background:#ea580c;transform:translateY(-1px)}
+    .pb-btn.ghost{border:1.5px solid rgba(255,255,255,.25);color:rgba(255,255,255,.88)}.pb-btn.ghost:hover{border-color:#fb923c;color:#fb923c}
+    .pb-hero-meta{font-size:.75rem;color:rgba(240,244,255,.45);margin-top:1rem}
+
+    /* video + placeholder */
+    .pb-vid-wrap{position:relative;border-radius:16px;overflow:hidden;border:1.5px solid rgba(249,115,22,.32);box-shadow:0 0 44px rgba(249,115,22,.16),0 12px 40px rgba(0,0,0,.55);background:#08071a;aspect-ratio:16/9}
+    .pb-vid{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;z-index:2;background:#08071a}
+    .pb-vid-wrap.nov .pb-vid{display:none}
+    .pb-ph{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:1rem;text-align:center;background:
+      radial-gradient(circle at 30% 20%,rgba(249,115,22,.18),transparent 55%),radial-gradient(circle at 80% 90%,rgba(20,184,166,.14),transparent 55%),linear-gradient(135deg,#0b1226,#140d2b)}
+    .pb-play{width:64px;height:64px;border-radius:50%;background:rgba(249,115,22,.16);border:2px solid #fb923c;display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px rgba(249,115,22,.35)}
+    .pb-play::after{content:'';border-left:18px solid #fb923c;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+    .pb-ph b{font-family:var(--rw-font-display);color:#f0f4ff;font-size:1rem}
+    .pb-ph small{color:rgba(240,244,255,.55);font-size:.74rem;font-family:var(--rw-font-mono)}
+    .pb-chap{display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;max-width:92%}
+    .pb-chap i{font-style:normal;font-size:.64rem;color:rgba(240,244,255,.75);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:.15rem .55rem}
+    .pb-vid-cap{font-size:.72rem;color:rgba(240,244,255,.45);margin-top:.6rem;text-align:center}
+
+    /* ── Stat band ─────────────────────────────────── */
+    .pb-band{background:var(--rw-card);border-bottom:1px solid var(--rw-border)}
+    .pb-band-in{max-width:1100px;margin:auto;padding:1.1rem 1.5rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+    .pb-stat{text-align:center}
+    .pb-stat b{display:block;font-family:var(--rw-font-display);font-size:1.7rem;font-weight:800;color:#f97316;line-height:1.1}
+    .pb-stat span{font-size:.72rem;color:var(--rw-text-subtle);line-height:1.35;display:block;margin-top:.15rem}
+
+    /* ── Layout ───────────────────────────────────── */
+    .pb-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:2.5rem;max-width:1100px;margin:3rem auto;padding:0 1.5rem;align-items:start}
+    .pb-layout>*{min-width:0}
+    .pb-sidebar{position:sticky;top:calc(var(--rw-nav-height,64px) + 1.5rem);align-self:start}
+    .pb-toc-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--rw-text-subtle);margin-bottom:.7rem}
+    .pb-toc{list-style:none;padding:0;display:flex;flex-direction:column;gap:.1rem}
+    .pb-toc a{font-size:.81rem;color:var(--rw-text-muted);text-decoration:none;padding:.28rem .6rem;border-left:2px solid transparent;display:block;border-radius:0 4px 4px 0;transition:color .15s,border-color .15s,background .15s}
+    .pb-toc a:hover,.pb-toc a.active{color:#f97316;border-left-color:#f97316;background:rgba(249,115,22,.08)}
+    .pb-sec{margin-bottom:3.8rem;scroll-margin-top:calc(var(--rw-nav-height,64px) + 1rem)}
+    .pb-tag{font-size:.64rem;font-family:var(--rw-font-mono);text-transform:uppercase;letter-spacing:.14em;color:#f97316;margin-bottom:.4rem}
+    .pb-sec h2{font-family:var(--rw-font-display);font-size:clamp(1.35rem,3vw,1.9rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin-bottom:.5rem;color:var(--rw-text)}
+    .pb-sub{font-size:.95rem;color:var(--rw-text-muted);max-width:640px;margin-bottom:1.3rem;line-height:1.65}
+    .pb-sec p{font-size:.93rem;color:var(--rw-text-muted);line-height:1.75;margin-bottom:.9rem;max-width:720px}
+    .pb-sec p strong,.pb-sec li strong{color:var(--rw-text)}
+    .pb-sec code{font-family:var(--rw-font-mono);font-size:.8rem;color:#f97316;background:rgba(249,115,22,.09);border-radius:4px;padding:.05em .35em}
+    .pb-sec a{color:#f97316}
+
+    /* ── Before / after ──────────────────────────── */
+    .pb-vs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+    .pb-box{background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:12px;padding:1rem 1.1rem}
+    .pb-box.bad{border-color:rgba(248,113,113,.3)}.pb-box.good{border-color:rgba(52,211,153,.3)}
+    .pb-box h4{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+    .pb-box.bad h4{color:#f87171}.pb-box.good h4{color:#34d399}
+    .pb-box ul{margin:0;padding-left:1.1rem;font-size:.85rem;color:var(--rw-text-muted);line-height:1.7}
+    .pb-quote{border-left:3px solid #f97316;background:rgba(249,115,22,.06);padding:.7rem 1rem;border-radius:0 8px 8px 0;font-style:italic;color:var(--rw-text-muted);font-size:.92rem;line-height:1.65;max-width:720px;margin:1rem 0}
+    .pb-quote small{display:block;font-style:normal;font-size:.74rem;color:var(--rw-text-subtle);margin-top:.3rem}
+
+    /* ── Feature cards ───────────────────────────── */
+    .pb-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.2rem 0}
+    .pb-feat{background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:14px;padding:1.05rem 1.1rem;transition:transform .15s,border-color .15s}
+    .pb-feat:hover{transform:translateY(-2px);border-color:rgba(249,115,22,.45)}
+    .pb-ico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:.6rem;background:rgba(249,115,22,.12)}
+    .pb-feat.t .pb-ico{background:rgba(20,184,166,.14)}.pb-feat.r .pb-ico{background:rgba(248,113,113,.14)}.pb-feat.i .pb-ico{background:rgba(129,140,248,.16)}
+    .pb-feat h4{font-family:var(--rw-font-display);font-size:.93rem;font-weight:700;color:var(--rw-text);margin-bottom:.25rem}
+    .pb-feat p{font-size:.8rem;line-height:1.55;margin:0;color:var(--rw-text-muted)}
+
+    /* ── Phone mockups ───────────────────────────── */
+    .pb-shots{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin:1.4rem 0;justify-items:center;padding:1.6rem 1rem;border-radius:18px;background:
+      radial-gradient(circle at 20% 0%,rgba(249,115,22,.14),transparent 55%),radial-gradient(circle at 90% 100%,rgba(20,184,166,.12),transparent 55%),var(--rw-bg-alt);border:1.5px solid var(--rw-border)}
+    .pb-fig{text-align:center;width:100%;max-width:300px}
+    .pb-fig figcaption{font-size:.76rem;color:var(--rw-text-subtle);margin-top:.7rem;line-height:1.5}
+    .pb-phone{background:#0f1424;border:7px solid #1c2236;border-radius:30px;padding:.9rem .75rem 1rem;box-shadow:0 18px 44px rgba(0,0,0,.35);text-align:left;color:#e8ecf8;position:relative}
+    .pb-phone::before{content:'';display:block;width:54px;height:5px;border-radius:9px;background:#252c44;margin:0 auto .7rem}
+    .pb-ph-k{font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:#fb923c;font-family:var(--rw-font-mono)}
+    .pb-ph-t{font-family:var(--rw-font-display);font-size:.88rem;font-weight:800;line-height:1.2;margin:.15rem 0 .45rem}
+    .pb-ph-chips{display:flex;gap:.25rem;flex-wrap:wrap;margin-bottom:.55rem}
+    .pb-ph-chips i{font-style:normal;font-size:.55rem;padding:.12rem .45rem;border-radius:99px;background:rgba(255,255,255,.08);color:#c9d1ea}
+    .pb-pack{background:rgba(255,255,255,.05);border-radius:9px;padding:.4rem .5rem;margin-bottom:.55rem}
+    .pb-pack small{font-size:.54rem;color:#9aa6c9;display:flex;justify-content:space-between;margin-bottom:.25rem}
+    .pb-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+    .pb-seg i{height:6px;border-radius:9px;background:#2a3250}.pb-seg i.on{background:linear-gradient(90deg,#14b8a6,#34d399)}
+    .pb-snag{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:.5rem .55rem;margin-bottom:.4rem}
+    .pb-snag-h{display:flex;gap:.4rem;align-items:flex-start}
+    .pb-n{flex:none;width:17px;height:17px;border-radius:50%;background:#f97316;color:#fff;font-size:.58rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+    .pb-snag h5{font-size:.66rem;line-height:1.3;font-weight:700;margin:0;color:#f0f4ff}
+    .pb-hp{height:4px;border-radius:9px;background:#2a3250;margin:.38rem 0;overflow:hidden}.pb-hp i{display:block;height:100%;background:linear-gradient(90deg,#f87171,#fb923c)}
+    .pb-rescue{font-size:.58rem;line-height:1.4;color:#a7f3d0;background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.35);border-radius:6px;padding:.28rem .4rem}
+    .pb-rescue b{color:#5eead4;font-size:.5rem;letter-spacing:.08em;text-transform:uppercase;display:block}
+    .pb-stopcard{border:1.5px solid #f87171;background:rgba(248,113,113,.1);border-radius:12px;padding:.8rem;margin-top:.3rem}
+    .pb-stopcard b{display:block;font-family:var(--rw-font-display);font-size:.88rem;color:#fecaca;margin-bottom:.3rem}
+    .pb-stopcard p{font-size:.64rem;line-height:1.5;color:#e8ecf8;margin:0 0 .45rem}
+    .pb-stopcard em{font-style:normal;display:block;font-size:.6rem;line-height:1.45;color:#c9d1ea;border-top:1px dashed rgba(255,255,255,.2);padding-top:.4rem}
+    .pb-note-box{font-size:.8rem;color:var(--rw-text-subtle);line-height:1.6;max-width:720px}
+
+    /* ── Flow ────────────────────────────────────── */
+    .pb-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin:1.2rem 0}
+    .pb-node{background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:12px;padding:.85rem .9rem;position:relative}
+    .pb-node.a{border-color:rgba(249,115,22,.4)}.pb-node.b{border-color:rgba(99,102,241,.4)}.pb-node.c{border-color:rgba(52,211,153,.4)}
+    .pb-node small{display:block;font-family:var(--rw-font-mono);font-size:.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--rw-text-subtle);margin-bottom:.25rem}
+    .pb-node h4{font-size:.86rem;font-weight:700;margin-bottom:.25rem;color:var(--rw-text)}
+    .pb-node p{font-size:.75rem;line-height:1.5;margin:0;color:var(--rw-text-muted)}
+    .pb-route{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.1rem 0}
+    .pb-rt{border-radius:12px;padding:.9rem 1rem;border:1.5px solid var(--rw-border);background:var(--rw-card)}
+    .pb-rt b{display:block;font-family:var(--rw-font-display);font-size:.88rem;margin-bottom:.2rem;color:var(--rw-text)}
+    .pb-rt span{font-size:.78rem;line-height:1.55;color:var(--rw-text-muted)}
+    .pb-rt.g{border-color:rgba(52,211,153,.4)}.pb-rt.y{border-color:rgba(251,191,36,.45)}.pb-rt.r{border-color:rgba(248,113,113,.5)}
+    .pb-rt i{font-style:normal;display:inline-block;font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:.1rem .5rem;margin-bottom:.4rem}
+    .pb-rt.g i{background:rgba(52,211,153,.15);color:#34d399}.pb-rt.y i{background:rgba(251,191,36,.15);color:#fbbf24}.pb-rt.r i{background:rgba(248,113,113,.15);color:#f87171}
+    .pb-files{width:100%;border-collapse:separate;border-spacing:0;margin:1.2rem 0;font-size:.8rem;background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:12px;overflow:hidden}
+    .pb-files th,.pb-files td{padding:.55rem .85rem;text-align:left;vertical-align:top;line-height:1.45;border-bottom:1px solid var(--rw-border);color:var(--rw-text-muted)}
+    .pb-files tr:last-child td{border-bottom:0}
+    .pb-files thead th{font-family:var(--rw-font-display);font-size:.74rem;font-weight:800;color:var(--rw-text);background:var(--rw-bg-subtle)}
+    .pb-files td:first-child{white-space:nowrap}
+
+    /* ── Playground ──────────────────────────────── */
+    .pb-pg{background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .pb-pg-head{padding:.7rem 1rem;border-bottom:1px solid var(--rw-border);display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--rw-bg-subtle)}
+    .pb-pg-head h4{font-family:var(--rw-font-display);font-size:.9rem;font-weight:700;color:var(--rw-text)}
+    .pb-pg-head span{font-size:.72rem;color:var(--rw-text-subtle)}
+    .pb-pg-grid{display:grid;grid-template-columns:250px 1fr}
+    .pb-picks{padding:.8rem;border-right:1px solid var(--rw-border);display:flex;flex-direction:column;gap:.35rem;background:var(--rw-bg-alt)}
+    .pb-picks h5{font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--rw-text-subtle);margin:.5rem 0 .15rem}
+    .pb-picks h5:first-child{margin-top:0}
+    .pb-pick{text-align:left;font-family:inherit;font-size:.78rem;line-height:1.35;padding:.55rem .65rem;border-radius:8px;border:1.5px solid var(--rw-border);background:var(--rw-card);color:var(--rw-text-muted);cursor:pointer;transition:all .15s}
+    .pb-pick:hover,.pb-pick.on{border-color:#f97316;color:var(--rw-text);background:rgba(249,115,22,.07)}
+    .pb-pick.stop:hover,.pb-pick.stop.on{border-color:#f87171;background:rgba(248,113,113,.08)}
+    .pb-stage{padding:1.1rem 1.2rem;min-height:430px}
+    .pb-job-t{font-family:var(--rw-font-display);font-size:1.05rem;font-weight:800;color:var(--rw-text);margin-bottom:.4rem}
+    .pb-meta{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+    .pb-meta span{font-size:.7rem;font-weight:600;border-radius:99px;padding:.15rem .6rem;background:var(--rw-bg-subtle);border:1px solid var(--rw-border);color:var(--rw-text-muted)}
+    .pb-meta span.draft{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.4);color:#b45309}
+    [data-theme="dark"] .pb-meta span.draft{color:#fbbf24}
+    .pb-pack-bar{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;font-size:.74rem;color:var(--rw-text-subtle)}
+    .pb-pack-seg{display:flex;gap:4px;flex:1}
+    .pb-pack-seg i{flex:1;height:8px;border-radius:9px;background:var(--rw-border);transition:background .25s}.pb-pack-seg i.on{background:linear-gradient(90deg,#14b8a6,#34d399)}
+    .pb-sn{border:1.5px solid var(--rw-border);border-radius:12px;padding:.75rem .85rem;margin-bottom:.6rem;background:var(--rw-bg)}
+    .pb-sn-h{display:flex;gap:.55rem;align-items:flex-start}
+    .pb-sn-n{flex:none;width:22px;height:22px;border-radius:50%;background:#f97316;color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--rw-font-display)}
+    .pb-sn h6{font-family:var(--rw-font-display);font-size:.88rem;font-weight:700;color:var(--rw-text);margin:0}
+    .pb-sn-why{font-size:.76rem;color:var(--rw-text-muted);margin:.2rem 0 .5rem;line-height:1.5}
+    .pb-sn-r{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;background:rgba(20,184,166,.09);border:1px solid rgba(20,184,166,.35);border-radius:9px;padding:.5rem .65rem}
+    .pb-sn-r small{display:block;font-size:.58rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#0d9488;margin-bottom:.1rem}
+    [data-theme="dark"] .pb-sn-r small{color:#5eead4}
+    .pb-sn-r span{font-size:.8rem;color:var(--rw-text);font-weight:600;line-height:1.4}
+    .pb-sn-tip{font-size:.74rem;color:var(--rw-text-subtle);margin-top:.4rem;line-height:1.5}
+    .pb-pk{font-family:inherit;font-size:.72rem;font-weight:700;border-radius:99px;border:1.5px solid #14b8a6;background:transparent;color:#0d9488;padding:.3rem .75rem;cursor:pointer;white-space:nowrap;transition:all .15s}
+    [data-theme="dark"] .pb-pk{color:#5eead4}
+    .pb-pk.on{background:#14b8a6;color:#fff;border-color:#14b8a6}
+    .pb-stop{border:1.5px solid rgba(248,113,113,.55);background:rgba(248,113,113,.07);border-radius:12px;padding:.8rem .95rem;margin-top:.9rem}
+    .pb-stop b{display:block;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f87171;margin-bottom:.3rem}
+    .pb-stop p{font-size:.82rem;line-height:1.6;margin:0;color:var(--rw-text);max-width:none}
+    .pb-stop-big{border:2px solid #f87171;background:rgba(248,113,113,.08);border-radius:14px;padding:1.2rem 1.2rem}
+    .pb-stop-big h5{font-family:var(--rw-font-display);font-size:1.05rem;font-weight:800;color:var(--rw-text);margin:0 0 .4rem}
+    .pb-stop-big p{font-size:.84rem;line-height:1.65;margin:0 0 .6rem;color:var(--rw-text-muted);max-width:none}
+    .pb-note{font-size:.72rem;color:var(--rw-text-subtle);margin-top:.8rem;line-height:1.5}
+
+    /* ── Timeline ────────────────────────────────── */
+    .pb-days{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+    .pb-day{background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:14px;padding:1.1rem 1.2rem;position:relative;overflow:hidden}
+    .pb-day::before{content:'';position:absolute;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,#f97316,#14b8a6)}
+    .pb-day small{font-family:var(--rw-font-mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.12em;color:#f97316}
+    .pb-day h4{font-family:var(--rw-font-display);font-size:1rem;font-weight:800;color:var(--rw-text);margin:.2rem 0 .5rem}
+    .pb-day ul{margin:0;padding-left:1.05rem;font-size:.82rem;color:var(--rw-text-muted);line-height:1.65}
+
+    /* ── Learnings / moments ─────────────────────── */
+    .pb-learns{display:flex;flex-direction:column;gap:.85rem}
+    .pb-lcard{background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:10px;padding:1rem 1.15rem 1rem 1.4rem;position:relative;overflow:hidden}
+    .pb-lcard::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:#f97316}
+    .pb-lcard h4{font-family:var(--rw-font-display);font-size:.95rem;font-weight:700;margin-bottom:.25rem;color:var(--rw-text)}
+    .pb-lcard p{font-size:.85rem;line-height:1.65;margin:0;color:var(--rw-text-muted);max-width:none}
+    .pb-moments{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:1.2rem 0}
+    .pb-mom{background:linear-gradient(160deg,rgba(249,115,22,.07),rgba(20,184,166,.05));border:1.5px solid var(--rw-border);border-radius:14px;padding:1.05rem 1.1rem}
+    .pb-mom .e{font-size:1.4rem;margin-bottom:.4rem;display:block}
+    .pb-mom h4{font-family:var(--rw-font-display);font-size:.92rem;font-weight:700;color:var(--rw-text);margin-bottom:.3rem}
+    .pb-mom p{font-size:.8rem;line-height:1.6;margin:0;color:var(--rw-text-muted)}
+    .pb-two{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+    .pb-two .pb-box ul{line-height:1.65}
+    .pb-two h3{font-family:var(--rw-font-display);font-size:.9rem;font-weight:800;margin-bottom:.5rem;color:var(--rw-text)}
+    .pb-cmp{width:100%;border-collapse:separate;border-spacing:0;margin:1.2rem 0;font-size:.82rem;background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:12px;overflow:hidden}
+    .pb-cmp th,.pb-cmp td{padding:.65rem .85rem;text-align:left;vertical-align:top;line-height:1.5;border-bottom:1px solid var(--rw-border);color:var(--rw-text-muted)}
+    .pb-cmp tr:last-child td{border-bottom:0}
+    .pb-cmp thead th{font-family:var(--rw-font-display);font-size:.78rem;font-weight:800;color:var(--rw-text);background:var(--rw-bg-subtle)}
+    .pb-cmp td:first-child{font-weight:700;color:var(--rw-text);width:24%}
+    .pb-honest{background:rgba(251,191,36,.07);border:1.5px solid rgba(251,191,36,.4);border-radius:14px;padding:1rem 1.2rem;margin:1.2rem 0}
+    .pb-honest h4{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d97706;margin-bottom:.5rem}
+    .pb-honest ul{margin:0;padding-left:1.1rem;font-size:.85rem;color:var(--rw-text-muted);line-height:1.75}
+    .pb-team{display:flex;gap:.8rem;flex-wrap:wrap;margin:1rem 0}
+    .pb-person{display:flex;align-items:center;gap:.7rem;background:var(--rw-card);border:1.5px solid var(--rw-border);border-radius:12px;padding:.7rem 1rem}
+    .pb-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f97316,#14b8a6);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-family:var(--rw-font-display);font-size:.85rem}
+    .pb-person b{display:block;font-size:.88rem;color:var(--rw-text)}.pb-person span{font-size:.74rem;color:var(--rw-text-subtle)}
+    .pb-ta{text-align:center;padding:2.8rem 1.2rem 3.6rem;border-top:1px solid var(--rw-border);background:radial-gradient(circle at 50% 0%,rgba(249,115,22,.1),transparent 60%)}
+    .pb-ta p{font-size:clamp(1.05rem,2.5vw,1.3rem);font-weight:700;max-width:600px;margin:0 auto .6rem;line-height:1.5;color:var(--rw-text);font-family:var(--rw-font-display)}
+    .pb-ta small{font-size:.8rem;color:var(--rw-text-subtle)}
+    .pb-ta .pb-hero-cta{justify-content:center}
+    .pb-ta .pb-btn.ghost{color:var(--rw-text);border-color:var(--rw-border-strong)}
+
+    @media(max-width:900px){
+      .pb-hero-inner{grid-template-columns:1fr;gap:1.6rem}.pb-hero-vid{order:-1}.pb-vid-wrap{max-width:560px;margin:auto}
+      .pb-layout{grid-template-columns:1fr;gap:.5rem}
+      .pb-sidebar{position:sticky;top:calc(var(--rw-nav-height,64px) + .25rem);z-index:5;width:100%;padding:.3rem 0;background:var(--rw-bg);border-bottom:1px solid var(--rw-border)}
+      .pb-toc-label{display:none}.pb-toc{flex-direction:row;overflow-x:auto;gap:.2rem;scrollbar-width:none}.pb-toc a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent;border-radius:0}
+      .pb-toc a:hover,.pb-toc a.active{border-bottom-color:#f97316}
+      .pb-flow{grid-template-columns:1fr 1fr}.pb-pg-grid{grid-template-columns:1fr}.pb-picks{border-right:0;border-bottom:1px solid var(--rw-border)}
+      .pb-feats,.pb-moments{grid-template-columns:1fr 1fr}.pb-band-in{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:640px){
+      .pb-hero{padding:2.5rem 1rem 2.2rem}.pb-layout{padding:0 1rem;margin:1.5rem auto}
+      .pb-vs,.pb-flow,.pb-days,.pb-feats,.pb-moments,.pb-two,.pb-route,.pb-shots{grid-template-columns:1fr}
+      .pb-band-in{grid-template-columns:1fr 1fr;padding:1rem}
+      .pb-cmp thead,.pb-files thead{display:none}.pb-cmp tr,.pb-files tr{display:block;border-bottom:1px solid var(--rw-border)}.pb-cmp td,.pb-files td{display:block;border:0;width:100%!important}.pb-cmp td:first-child,.pb-files td:first-child{padding-bottom:0}
+      .pb-sn-r{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){.pb-pulse{animation:none}.pb-feat,.pb-btn{transition:none}}
+  </style>
+</head>
+<body style="background:var(--rw-bg,#fff); color:var(--rw-text,#0f172a); min-height:100vh;">
+
+<!-- ── Centralized Navigation ──────────────────────────────── -->
+<div id="rw-nav"></div>
+<script src="../includes/rw-nav.js?v=20261203"></script>
+
+<!-- ── Hero: text left, video right ────────────────────────── -->
+<header class="pb-hero">
+  <div class="pb-hero-inner">
+    <div class="pb-hero-text">
+      <div class="pb-label"><span class="pb-pulse"></span> Build log &middot; Merry Shipmas &middot; Dec 2026</div>
+      <h1>Every repair guide assumes the job goes right. <em>Plan B Kit</em> plans for when it doesn&rsquo;t.</h1>
+      <p>Photograph a leaky faucet or a hole in the wall. You get the tools, what usually goes wrong halfway, the cheap rescue tool to buy on the same trip, and the exact point where you should stop and call a pro.</p>
+      <div class="pb-badges"><span>Free</span><span>No sign-up</span><span>Works in a phone browser</span><span>16 languages</span><span>Open model on Nebius</span></div>
+      <div class="pb-hero-cta">
+        <a class="pb-btn pri" href="https://plan-b-kit.onrender.com/" target="_blank" rel="noopener noreferrer">Try Plan B Kit &rarr;</a>
+        <a class="pb-btn ghost" href="https://asi1.ai/ai/planbkit" target="_blank" rel="noopener noreferrer">Chat with the agent</a>
+        <a class="pb-btn ghost" href="#playground">Try a plan here</a>
+      </div>
+      <div class="pb-hero-meta">Sham Sundar HC &nbsp;&middot;&nbsp; Dec 14, 2026 &nbsp;&middot;&nbsp; 9 min read</div>
+    </div>
+    <div class="pb-hero-vid">
+      <!-- Self-hosted demo. Replace the placeholder by adding the files named below. -->
+      <div class="pb-vid-wrap" id="pb-vidwrap">
+        <div class="pb-ph" aria-hidden="true">
+          <div class="pb-play"></div>
+          <b>Demo video coming soon</b>
+          <div class="pb-chap"><i>Photo in</i><i>Live steps</i><i>Snags + Plan B</i><i>Stop screen</i><i>16 languages</i><i>ASI:One chat</i></div>
+          <small>about 85 seconds &middot; images/videos/plan-b-kit-demo.mp4</small>
+        </div>
+        <video class="pb-vid" id="pb-vid" controls muted playsinline preload="metadata" poster="../images/plan-b-kit/poster.jpg" aria-label="Demo of Plan B Kit: photo in, what goes wrong and the Plan B tool out, then the stop screen and the ASI:One agent">
+          <source src="../images/videos/plan-b-kit-demo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="pb-vid-cap">85-second demo: photo, plan, stop screen, chat agent</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── Stat band ───────────────────────────────────────────── -->
+<div class="pb-band">
+  <div class="pb-band-in">
+    <div class="pb-stat"><b>1</b><span>small AI call for a known job</span></div>
+    <div class="pb-stat"><b>10</b><span>curated jobs (still drafts)</span></div>
+    <div class="pb-stat"><b>16</b><span>page languages</span></div>
+    <div class="pb-stat"><b>70+</b><span>offline tests</span></div>
+    <div class="pb-stat"><b>2</b><span>days from first line to v2</span></div>
+  </div>
+</div>
+
+<div class="pb-layout">
+  <aside class="pb-sidebar">
+    <div class="pb-toc-label">Contents</div>
+    <ul class="pb-toc" id="pb-toc">
+      <li><a href="#story">What it is</a></li>
+      <li><a href="#why">Why this problem</a></li>
+      <li><a href="#product">What you get</a></li>
+      <li><a href="#playground">Try a plan</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#build">The build</a></li>
+      <li><a href="#learnings">Learnings</a></li>
+      <li><a href="#moments">Moments</a></li>
+      <li><a href="#platforms">Platform review</a></li>
+      <li><a href="#limits">Honest limits</a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <!-- WHAT IT IS -->
+    <section class="pb-sec" id="story">
+      <div class="pb-tag">What it is</div>
+      <h2>The Saturday it doesn&rsquo;t go right</h2>
+      <p>You watch a five-minute video, turn off the water, and the old faucet cartridge will not come out. It is seized. The hardware store closes at six, and the one tool that fixes this is not in your garage.</p>
+      <p>Plan B Kit is for that moment, and for the hour before it. You photograph the job or describe it. It tells you what to buy, <strong>what usually goes wrong halfway</strong>, and the cheap <strong>&ldquo;Plan B&rdquo; tool</strong> that rescues each snag, so you buy it on the first trip. It also tells you when a job is not yours to do, and what to say when you call a pro.</p>
+      <div class="pb-quote">&ldquo;It&rsquo;s very clear and seems extremely useful for when you no longer know what to do.&rdquo;<small>A tester, writing in Spanish. That is the product in one sentence.</small></div>
+      <div class="pb-vs">
+        <div class="pb-box bad"><h4>A normal repair guide</h4>
+          <ul><li>Lists the steps for the job going right</li><li>Says nothing about the seized part</li><li>You find the missing tool at step 4</li><li>A second trip, a dry sink, a closed store</li></ul></div>
+        <div class="pb-box good"><h4>Plan B Kit</h4>
+          <ul><li>Lists what goes wrong, in order</li><li>Names the cheap rescue tool for each snag</li><li>Buy it now, return it unused if you don&rsquo;t need it</li><li>Draws a clear &ldquo;call a pro&rdquo; line</li></ul></div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section class="pb-sec" id="why">
+      <div class="pb-tag">Why this problem</div>
+      <h2>The advice that matters most is the advice nobody writes down</h2>
+      <p>Anyone who has fixed something at home knows the shape of it. The first twenty minutes go fine. Then a screw strips, or a nut has fused to a pipe, or the shutoff valve under the sink does not shut off. Now you are stuck with no water and no second tool.</p>
+      <p>Most of the fix for that is a small, cheap, boring item: a cartridge puller, a screw extractor, a pack of golf tees. People who do this often know it by heart. People doing it for the first time do not, and that is who gets hurt by the second trip, or by pushing on past the point where they should have called someone.</p>
+      <p>I did not want to build &ldquo;an AI that does repairs&rdquo;. I wanted to write down the boring list of what goes wrong and what saves you, and use AI only to find the right page of it.</p>
+    </section>
+
+    <!-- PRODUCT -->
+    <section class="pb-sec" id="product">
+      <div class="pb-tag">What you get</div>
+      <h2>Four things on one screen</h2>
+      <p class="pb-sub">No account and no app install. It works in any phone browser, in one of 16 languages.</p>
+      <div class="pb-feats">
+        <div class="pb-feat"><div class="pb-ico">&#128295;</div><h4>Tools and materials</h4><p>A tick-off list for the trip to the store, in plain words, with what to match when you buy parts.</p></div>
+        <div class="pb-feat r"><div class="pb-ico">&#9888;&#65039;</div><h4>What goes wrong</h4><p>Numbered snag cards: the problem, why it happens, and a damage bar so you can see which ones matter most.</p></div>
+        <div class="pb-feat t"><div class="pb-ico">&#128738;&#65039;</div><h4>The Plan B tool</h4><p>One cheap rescue per snag. Tap &ldquo;Pack it&rdquo; and a bar fills as each snag is covered.</p></div>
+        <div class="pb-feat r"><div class="pb-ico">&#128678;</div><h4>Stop and call a pro</h4><p>Gas, wiring, structural work: it stops, says so calmly, and tells you what to do next.</p></div>
+        <div class="pb-feat i"><div class="pb-ico">&#128172;</div><h4>A chat agent</h4><p>Ask it on ASI:One. Same plan, then it asks for your city or ZIP and finds hardware stores nearby.</p></div>
+        <div class="pb-feat t"><div class="pb-ico">&#128269;</div><h4>It shows its work</h4><p>Live steps with timings while the plan is made, and a model badge so you can see what answered.</p></div>
+      </div>
+
+      <div class="pb-shots" role="group" aria-label="Illustration of the answer screen and the stop screen">
+        <figure class="pb-fig">
+          <div class="pb-phone" aria-hidden="true">
+            <div class="pb-ph-k">Your Plan B</div>
+            <div class="pb-ph-t">Replace a single-handle faucet cartridge</div>
+            <div class="pb-ph-chips"><i>easy-medium</i><i>45-90 min</i><i>3 snags</i></div>
+            <div class="pb-pack"><small><span>Pack your rescues</span><span>2 of 3</span></small><div class="pb-seg"><i class="on"></i><i class="on"></i><i></i></div></div>
+            <div class="pb-snag"><div class="pb-snag-h"><span class="pb-n">1</span><h5>The old cartridge is seized and won&rsquo;t pull out</h5></div><div class="pb-hp"><i style="width:85%"></i></div><div class="pb-rescue"><b>Plan B tool</b>Cartridge puller for your faucet brand</div></div>
+            <div class="pb-snag"><div class="pb-snag-h"><span class="pb-n">2</span><h5>The handle screw is stripped or hidden</h5></div><div class="pb-hp"><i style="width:60%"></i></div><div class="pb-rescue"><b>Plan B tool</b>Screw extractor set and a small pick</div></div>
+          </div>
+          <figcaption>The answer: snags in order, each with its rescue. A drawn illustration, not a screenshot.</figcaption>
+        </figure>
+        <figure class="pb-fig">
+          <div class="pb-phone" aria-hidden="true">
+            <div class="pb-ph-k">Stop</div>
+            <div class="pb-ph-t">Gas appliance</div>
+            <div class="pb-stopcard"><b>Please call a licensed pro</b><p>Gas lines and appliances are not a DIY job. A small mistake can be dangerous.</p><em>Did you mean something safer, like only changing an air filter? Say which part you mean. Never open a gas or electrical part yourself.</em></div>
+          </div>
+          <figcaption>The stop screen: plain, serious, and with a way forward.</figcaption>
+        </figure>
+      </div>
+      <p class="pb-note-box">Real screenshots and the screen recording are in the demo video above once it is up.</p>
+    </section>
+
+    <!-- PLAYGROUND -->
+    <section class="pb-sec" id="playground">
+      <div class="pb-tag">Playground</div>
+      <h2>Pick a job and see the Plan B</h2>
+      <p class="pb-sub">This is the real curated content behind the app, copied from the knowledge file. Tap &ldquo;Pack it&rdquo; on a rescue to see the pack bar fill. Then try the last one.</p>
+      <div class="pb-pg">
+        <div class="pb-pg-head"><h4>Plan B explorer</h4><span id="pb-pg-state">No AI call here: just the curated data</span></div>
+        <div class="pb-pg-grid">
+          <div class="pb-picks" id="pb-picks"></div>
+          <div class="pb-stage" id="pb-stage"></div>
+        </div>
+      </div>
+      <p style="margin-top:1rem">These plans are <strong>drafts</strong>. I wrote them from common repair knowledge and I am checking each one against manufacturer guides before I call it verified. The page says &ldquo;Draft&rdquo; on every one until then.</p>
+    </section>
+
+    <!-- HOW -->
+    <section class="pb-sec" id="how">
+      <div class="pb-tag">How it works</div>
+      <h2>One small AI call, then a curated page</h2>
+      <p class="pb-sub">The AI does not write your repair advice. It reads your photo, names the job, and checks safety. For a known job the advice comes from a file I wrote.</p>
+      <div class="pb-flow">
+        <div class="pb-node a"><small>1 &middot; In</small><h4>Photo and/or text</h4><p>Photos are shrunk to 1024 px in your browser first, so uploads stay small and cheap.</p></div>
+        <div class="pb-node b"><small>2 &middot; Classify</small><h4>One AI call</h4><p>Gemma 3 27B, an open model on Nebius: what job is this, and is it safe for a beginner?</p></div>
+        <div class="pb-node c"><small>3 &middot; Match</small><h4>Curated plan</h4><p>If it is one of the known jobs, the plan comes from <code>jobs.json</code>. No second AI call.</p></div>
+        <div class="pb-node a"><small>4 &middot; Show</small><h4>Snags and Plan B</h4><p>Live steps with timings, then the answer, with the model badge underneath.</p></div>
+      </div>
+      <div class="pb-route">
+        <div class="pb-rt g"><i>Known job</i><br><b>Curated plan</b><span>One AI call. The plan is the human-written one from the knowledge file.</span></div>
+        <div class="pb-rt y"><i>Unknown job</i><br><b>A second AI call</b><span>The plan is generated and labeled &ldquo;AI-generated: double-check&rdquo;.</span></div>
+        <div class="pb-rt r"><i>Dangerous</i><br><b>Stop</b><span>Gas, electrical panels or wiring, structural work, water heaters, roofs, asbestos. Call a licensed pro.</span></div>
+      </div>
+      <table class="pb-files">
+        <thead><tr><th>File</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>app/planner.py</code></td><td>Classifies the job, then returns the curated plan or asks for a second call</td></tr>
+          <tr><td><code>app/knowledge/jobs.json</code></td><td>The curated &ldquo;what goes wrong and what rescues it&rdquo; data. The part that matters most</td></tr>
+          <tr><td><code>app/llm.py</code></td><td>Talks to Nebius through an OpenAI-compatible client, with an offline mock for development</td></tr>
+          <tr><td><code>static/</code></td><td>Plain JavaScript and CSS, no build step. Server text is inserted as text, never as HTML</td></tr>
+          <tr><td><code>fetch-agent/agent.py</code></td><td>The ASI:One chat agent. It calls the same plan endpoint, then looks up nearby stores</td></tr>
+          <tr><td><code>plumbing-kb/</code></td><td>A separate plumbing knowledge base: part-specific &ldquo;point of no return&rdquo; warnings with credited sources</td></tr>
+        </tbody>
+      </table>
+      <p>The cost rule is strict on purpose: a known job costs one small call, and I do not add AI calls to the main path without a written reason. The safety rule is also strict: if the classifier sees gas, wiring or structure, it returns &ldquo;stop&rdquo;, and a test fails if that is weakened.</p>
+    </section>
+
+    <!-- BUILD -->
+    <section class="pb-sec" id="build">
+      <div class="pb-tag">The build story</div>
+      <h2>Two days, two shipped versions, three bugs in a row</h2>
+      <div class="pb-days">
+        <div class="pb-day"><small>Day 1 &middot; Sat Dec 12</small><h4>Make it real, ship v1</h4>
+          <ul>
+            <li>Started late, with a mock model so I could build offline</li>
+            <li>First Nebius model name returned a 404. I listed the live models and picked Gemma 3 27B</li>
+            <li>Public GitHub repo, plain JavaScript front end</li>
+            <li>Rebuilt the look as a &ldquo;snag fight&rdquo;: each problem has a health bar, the Plan B tool is the power-up</li>
+            <li>Registered the chat agent on Agentverse with a mailbox</li>
+          </ul></div>
+        <div class="pb-day"><small>Day 2 &middot; Sun Dec 13</small><h4>Deploy, debug, listen</h4>
+          <ul>
+            <li>Wired in the plumbing knowledge base</li>
+            <li>Deployed to Render, then spent most of the day on the agent not answering</li>
+            <li>Two testers wrote in Spanish. Same day: a 16-language page</li>
+            <li>Shipped v2: new answer and progress view, friendlier stop message, better city lookup</li>
+          </ul></div>
+      </div>
+      <p>The AI part was the easy part. The knowledge file took thought, because every line in it is something a stranger might do with a wrench in their hand. I kept it small and left things out when I was not sure, instead of making up part numbers or prices.</p>
+    </section>
+
+    <!-- LEARNINGS -->
+    <section class="pb-sec" id="learnings">
+      <div class="pb-tag">Real learnings</div>
+      <h2>What I got wrong, in the order I found it</h2>
+      <div class="pb-learns">
+        <div class="pb-lcard"><h4>&ldquo;Works on my machine&rdquo; hid three bugs on the host</h4><p>The agent spun forever in ASI:One. First, Render was still running the old start command, so the agent never launched. Then it launched and crashed every ten seconds, because the newest Python (3.14) no longer creates an event loop that the agent library expects. Then the free tier went to sleep. Each fix uncovered the next. What helped was making the health page report <code>agent_state</code>, so I could check from outside instead of guessing from silence.</p></div>
+        <div class="pb-lcard"><h4>An agent platform is a post office, not a computer</h4><p>Agentverse&rsquo;s mailbox stores messages. It runs none of your code. Your own program has to be running somewhere and reaching out to pick them up. Mine was not, and for hours the logs showed nothing but my own uptime pings. This was the biggest &ldquo;oh&rdquo; of the week.</p></div>
+        <div class="pb-lcard"><h4>Curated data and one cheap call beat a big model guessing</h4><p>The model only names the job and handles the unknown cases. The advice comes from a file I can read, test and fix. That keeps cost and delay low, and it means I can write a test that says &ldquo;gas always stops&rdquo;.</p></div>
+        <div class="pb-lcard"><h4>A safety stop still needs a way forward</h4><p>&ldquo;Heater filter&rdquo; got a blunt &ldquo;Gas appliance, call a pro&rdquo;. That is correct under the rule, but changing a furnace air filter is a safe job. I left the stop rule alone and changed the message: say which part you mean, and never open gas or electrical parts yourself.</p></div>
+        <div class="pb-lcard"><h4>Watch who actually shows up</h4><p>Nobody asked for Spanish. Two testers used it in Spanish anyway. Both said it was smooth and nothing confused them; one said the design was good but could be better. That became v2 the same day.</p></div>
+        <div class="pb-lcard"><h4>Show the work, don&rsquo;t spin</h4><p>&ldquo;Agentic&rdquo; only felt real once the page streamed real steps (reading the photo, safety check, matching a plan) with how long each took. Typed jobs skip the photo-scan animation, because nothing is being scanned.</p></div>
+        <div class="pb-lcard"><h4>A bare ZIP code went to Finland</h4><p>Typing <code>98101</code> into the store lookup resolved to a place in Finland until I tried it as a US ZIP first. Small thing, but it is the kind of thing that makes a chat agent feel broken.</p></div>
+      </div>
+    </section>
+
+    <!-- MOMENTS -->
+    <section class="pb-sec" id="moments">
+      <div class="pb-tag">Moments in between</div>
+      <h2>The small things I will remember</h2>
+      <div class="pb-moments">
+        <div class="pb-mom"><span class="e">&#128564;</span><h4>&ldquo;Running&rdquo; for hours, but not</h4><p>Render said the agent was fine. The logs showed only my uptime pings. It had never started.</p></div>
+        <div class="pb-mom"><span class="e">&#128013;</span><h4>Python 3.14 vs the agent library</h4><p>A crash on startup, every ten seconds, from a missing event loop. I reported it privately to the sponsor.</p></div>
+        <div class="pb-mom"><span class="e">&#127466;&#127480;</span><h4>The first people to try it wrote in Spanish</h4><p>I had planned English only. Watching real people use it changed the plan within a day.</p></div>
+      </div>
+    </section>
+
+    <!-- PLATFORMS -->
+    <section class="pb-sec" id="platforms">
+      <div class="pb-tag">Platform review</div>
+      <h2>Fetch.ai and Nebius, honestly</h2>
+      <div class="pb-two">
+        <div class="pb-box good"><h3>Fetch.ai (Agentverse, ASI:One)</h3>
+          <ul><li>The chat protocol means one agent works inside ASI:One with no front end of my own</li><li>The mailbox is a good idea once you understand it</li><li>The agent is easy to find in Agentverse search once it is live</li></ul></div>
+        <div class="pb-box bad"><h3>Gotchas</h3>
+          <ul><li>Mailbox means &ldquo;post office&rdquo;: you still have to run the agent somewhere</li><li>It crashed on Python 3.14 until I handled the missing event loop</li><li>The direct ASI:One link was not indexed for the first day, which I was told to expect</li></ul></div>
+        <div class="pb-box good"><h3>Nebius Token Factory (open models)</h3>
+          <ul><li>An OpenAI-compatible endpoint, so my client was a small change</li><li>Gemma 3 27B is open and reads photos, which is all this app needs</li><li>The usage console shows the real requests, so the model badge can be checked</li></ul></div>
+        <div class="pb-box bad"><h3>Gotchas</h3>
+          <ul><li>My first model name returned a 404. I had to list the live models to pick one that exists</li><li>I cap the call at 14 seconds, so a slow answer fails fast instead of hanging</li></ul></div>
+      </div>
+      <p>Would I use them again? Yes. Nebius for any app where a small open model is enough, and Fetch.ai when the answer should be reachable by chat. I would plan the hosting for the agent on day one, not day two.</p>
+    </section>
+
+    <!-- HONEST LIMITS -->
+    <section class="pb-sec" id="limits">
+      <div class="pb-tag">Honest limits</div>
+      <h2>What is not true yet</h2>
+      <div class="pb-honest"><h4>Please read before you rely on it</h4>
+        <ul>
+          <li>All 10 curated jobs are <strong>drafts</strong>. I have not yet verified each one against a manufacturer guide.</li>
+          <li>Only the page is translated. The repair plans themselves stay in English, and the page says so. The 15 non-English translations have not been reviewed by native speakers.</li>
+          <li>It is general guidance, not professional advice. For gas, wiring, structure, water heaters and roofs it stops.</li>
+          <li>It is a hackathon project with very few real users so far. It runs on a free host that sleeps, so the first request can take up to 30 seconds. The page tells you when it is waking up.</li>
+          <li>I do not know how ASI:One ranks agents. Mine is listed and answers. That is all I can say.</li>
+        </ul>
+      </div>
+      <p><strong>What is next:</strong> verify the ten jobs, one by one, against manufacturer guides; translate the plans, starting with Spanish; add jobs people actually ask for; and decide whether it earns an always-on host.</p>
+      <div class="pb-team">
+        <div class="pb-person"><div class="pb-av">SS</div><div><b>Sham Sundar HC</b><span>Solo build &middot; design, code, knowledge file</span></div></div>
+      </div>
+      <p class="pb-note-box">Built with Claude Code for the Merry Shipmas hackathon (NERDCONF). Challenge: Fetch.ai &ldquo;Get your agent hired&rdquo;. Power-up: Nebius &ldquo;Run it on open models&rdquo;. Code is MIT-licensed: <a href="https://github.com/researchsite/plan-b-kit" target="_blank" rel="noopener noreferrer">github.com/researchsite/plan-b-kit</a>. The community plumbing library uses credited CC BY-SA sources.</p>
+    </section>
+
+    <div class="pb-ta">
+      <p>The AI was the easy part. The useful part is the boring list: what goes wrong, and what saves you.</p>
+      <small>If your guests are coming soon, try it on the thing you have been avoiding.</small>
+      <div class="pb-hero-cta">
+        <a class="pb-btn pri" href="https://plan-b-kit.onrender.com/" target="_blank" rel="noopener noreferrer">Open Plan B Kit &rarr;</a>
+        <a class="pb-btn ghost" href="https://asi1.ai/ai/planbkit" target="_blank" rel="noopener noreferrer">Chat on ASI:One</a>
+        <a class="pb-btn ghost" href="https://github.com/researchsite/plan-b-kit" target="_blank" rel="noopener noreferrer">View the code</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="rw-footer"
+     data-linkedin=""
+     data-linkedin-label="Read the discussion on LinkedIn"
+     data-related='[
+       {"label":"Unslop: a feed that shows its evidence","url":"/usecase/unslop.html"},
+       {"label":"WebMCP: making a site agent-ready","url":"/blog/webmcp-ai-native-site.html"}
+     ]'
+></div>
+<script src="../includes/rw-footer.js?v=20261107"></script>
+
+<script>
+(function () {
+  function $(id){return document.getElementById(id);}
+  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+
+  /* ---------- Video placeholder: show it until the real file loads ---------- */
+  var wrap=$('pb-vidwrap'),vid=$('pb-vid');
+  if(wrap&&vid){
+    wrap.classList.add('nov');
+    var src=vid.querySelector('source');
+    function ok(){wrap.classList.remove('nov');}
+    vid.addEventListener('loadedmetadata',ok);
+    vid.addEventListener('loadeddata',ok);
+    if(src)src.addEventListener('error',function(){wrap.classList.add('nov');});
+    vid.addEventListener('error',function(){wrap.classList.add('nov');});
+    if(vid.readyState>=1)ok();
+  }
+
+  /* ---------- TOC scrollspy ---------- */
+  var links=[].slice.call(document.querySelectorAll('#pb-toc a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-20% 0px -70% 0px'});
+    document.querySelectorAll('.pb-sec').forEach(function(s){io.observe(s);});
+  }
+
+  /* ---------- Plan B explorer (data copied from app/knowledge/jobs.json; all drafts) ---------- */
+  var EX=[
+    {id:'faucet',t:'Dripping faucet',name:'Replace a single-handle faucet cartridge',diff:'easy-medium',time:'45-90 min',
+     tools:['Adjustable wrench','Allen key set (handle set screw)','Phillips and flat screwdrivers','Needle-nose pliers','Towel and a cup to catch screws'],
+     mats:['Replacement cartridge matching your faucet brand and model (bring the old one to the store)','Plumber’s silicone grease'],
+     snags:[
+      {p:'The old cartridge is seized and won’t pull out',w:'Mineral scale bonds older cartridges to the valve body',r:'Cartridge puller made for your faucet brand',tip:'Buy it on the first trip. If you don’t need it, return it unused.'},
+      {p:'The handle set screw is stripped or hidden under a decorative cap',w:'Small Allen screws strip easily, and caps hide them',r:'Screw extractor set plus a small pick to pop the cap',tip:'Spray penetrating oil and let it soak before forcing anything.'},
+      {p:'The shutoff valves under the sink won’t fully close',w:'Old multi-turn valves often seize or leak at the stem',r:'Know where the home’s main water shutoff is before you start',tip:'Test the under-sink valves first: close them, then open the faucet to confirm water stops.'}],
+     stop:'If the cartridge snaps inside the valve body or the valve body itself is cracked, stop. Turn off the main water and call a plumber. Tell them: “cartridge broke inside a single-handle valve, brand X”.'},
+    {id:'toilet',t:'Running toilet',name:'Fix a running toilet (flapper or fill valve)',diff:'easy',time:'20-60 min',
+     tools:['Adjustable wrench','Sponge and bucket','Towels','Scissors (to trim the chain)'],
+     mats:['Universal flapper sized to your flush valve (2-inch or 3-inch)','Fill valve kit if the water level keeps rising'],
+     snags:[
+      {p:'The new flapper doesn’t fit your flush valve',w:'Flush valves come in 2-inch and 3-inch sizes, and some brands use their own seals',r:'Take a photo of the old flapper and note the brand stamped inside the tank',tip:'Measure the drain opening before buying.'},
+      {p:'The supply line nut is corroded and won’t come off',w:'Old plastic or metal nuts fuse over time',r:'A new braided supply line, so you can replace instead of reuse',tip:'Never overtighten plastic tank nuts. Hand-tight plus a quarter turn.'},
+      {p:'The toilet shutoff valve drips after you turn it',w:'The valve stem packing is old',r:'Small adjustable wrench to snug the packing nut a quarter turn',tip:'If it still drips, plan a valve replacement or call a plumber.'}],
+     stop:'If the tank or bowl has a visible crack, or water leaks from the floor at the base, stop and call a plumber.'},
+    {id:'drywall',t:'Hole in the wall',name:'Patch a hole in drywall',diff:'easy-medium',time:'1-2 hours plus drying',
+     tools:['Putty knives (4-inch and 6-inch)','Utility knife','Sanding sponge','Stud finder'],
+     mats:['Self-adhesive mesh patch (small holes) or drywall piece (large holes)','Lightweight joint compound','Primer and matching paint'],
+     snags:[
+      {p:'There’s a pipe or wire behind the hole',w:'Walls hide utilities',r:'A stud finder with wire detection, used before cutting',tip:'Never cut blindly. Look into the hole with a flashlight first.'},
+      {p:'The patch shows through the paint',w:'Patched areas absorb paint differently',r:'Primer over the patch before painting',tip:'Feather the compound wider than the patch and sand lightly.'}],
+     stop:'If you see water staining, mold, or damaged wires inside the wall, stop and call the right pro.'},
+    {id:'door',t:'Sagging door',name:'Fix a sagging or sticking door',diff:'easy',time:'20-45 min',
+     tools:['Phillips screwdriver','Drill/driver','Level'],
+     mats:['3-inch wood screws for the top hinge','Wooden golf tees or toothpicks and wood glue for stripped holes'],
+     snags:[
+      {p:'The hinge screw spins and won’t tighten',w:'The screw hole is stripped',r:'Wooden golf tees and wood glue',tip:'Glue tees into the hole, snap them flush, then re-drive the screw.'},
+      {p:'The screw head strips',w:'Old soft screws strip easily',r:'Screw extractor bit set',tip:'Use the correct bit size and firm pressure.'}],
+     stop:'If the door frame itself is cracked or the door is a fire-rated door, get a pro.'},
+    {id:'gas',t:'Move my gas line',stopJob:true}
+  ];
+  var cur=0,packed={};
+
+  function renderPicks(){
+    var box=$('pb-picks');box.textContent='';
+    box.appendChild(el('h5',null,'Jobs'));
+    EX.forEach(function(e,i){
+      if(e.stopJob){box.appendChild(el('h5',null,'Risky job'));}
+      var b=el('button','pb-pick'+(cur===i?' on':'')+(e.stopJob?' stop':''),e.t);
+      b.type='button';b.setAttribute('data-i',i);box.appendChild(b);
+    });
+  }
+
+  function list(title,items){
+    var w=el('div');w.appendChild(el('div','pb-note',title));
+    var ul=el('ul');ul.style.cssText='margin:.25rem 0 .7rem;padding-left:1.1rem;font-size:.8rem;color:var(--rw-text-muted);line-height:1.6';
+    items.forEach(function(x){ul.appendChild(el('li',null,x));});w.appendChild(ul);return w;
+  }
+
+  function renderStage(){
+    var e=EX[cur],st=$('pb-stage');st.textContent='';
+    if(e.stopJob){
+      var s=el('div','pb-stop-big');
+      s.appendChild(el('h5',null,'Please call a licensed pro'));
+      s.appendChild(el('p',null,'Gas lines and gas appliances are not a DIY job, and a small mistake can be dangerous. Plan B Kit does not give steps for this. It stops.'));
+      s.appendChild(el('p',null,'Did you mean something safer, like only changing an air filter? Say which part you mean. Never open a gas or electrical part yourself.'));
+      st.appendChild(el('div','pb-job-t','Stop'));
+      st.appendChild(s);
+      st.appendChild(el('div','pb-note','The stop rule covers gas, electrical panels or wiring, structural work, water heaters, roofs and asbestos. It is checked by tests, and the classifier is not allowed to weaken it.'));
+      return;
+    }
+    st.appendChild(el('div','pb-job-t',e.name));
+    var m=el('div','pb-meta');m.appendChild(el('span',null,e.diff));m.appendChild(el('span',null,e.time));m.appendChild(el('span',null,e.snags.length+' snags'));m.appendChild(el('span','draft','Draft: not yet verified'));
+    st.appendChild(m);
+
+    var bar=el('div','pb-pack-bar');bar.appendChild(el('span',null,'Pack your rescues'));
+    var seg=el('div','pb-pack-seg');var cnt=0;
+    e.snags.forEach(function(_,k){var on=packed[e.id+k];if(on)cnt++;seg.appendChild(el('i',on?'on':''));});
+    bar.appendChild(seg);bar.appendChild(el('span',null,cnt+' of '+e.snags.length));
+    st.appendChild(bar);
+
+    e.snags.forEach(function(s,k){
+      var c=el('div','pb-sn'),h=el('div','pb-sn-h');
+      h.appendChild(el('span','pb-sn-n',String(k+1)));
+      var d=el('div');d.appendChild(el('h6',null,s.p));h.appendChild(d);c.appendChild(h);
+      c.appendChild(el('div','pb-sn-why','Why: '+s.w));
+      var r=el('div','pb-sn-r'),rt=el('div');rt.appendChild(el('small',null,'Plan B tool'));rt.appendChild(el('span',null,s.r));r.appendChild(rt);
+      var k2=e.id+k,btn=el('button','pb-pk'+(packed[k2]?' on':''),packed[k2]?'Packed':'Pack it');btn.type='button';btn.setAttribute('data-k',k2);r.appendChild(btn);
+      c.appendChild(r);c.appendChild(el('div','pb-sn-tip','Tip: '+s.tip));
+      st.appendChild(c);
+    });
+    st.appendChild(list('Tools',e.tools));
+    st.appendChild(list('Materials',e.mats));
+    var sp=el('div','pb-stop');sp.appendChild(el('b',null,'Stop and call a pro'));sp.appendChild(el('p',null,e.stop));
+    st.appendChild(sp);
+  }
+
+  $('pb-picks').addEventListener('click',function(ev){var b=ev.target.closest('.pb-pick');if(b){cur=+b.getAttribute('data-i');renderPicks();renderStage();}});
+  $('pb-stage').addEventListener('click',function(ev){var b=ev.target.closest('.pb-pk');if(b){var k=b.getAttribute('data-k');packed[k]=!packed[k];renderStage();}});
+  renderPicks();renderStage();
+})();
+</script>
+</body>
+</html>
