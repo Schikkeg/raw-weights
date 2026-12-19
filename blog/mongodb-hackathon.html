@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Every App Ranked, One Peak of 93 | MongoDB Hackathon | RawWeights</title>
+  <meta name="description" content="I maxed out a hackathon's 10-app limit and still didn't hit #1. All my apps ranked by score, what flopped, what worked, and why obvious real-world stakes beat clever prompts.">
+  <meta name="author" content="RawWeights">
+  <link rel="canonical" href="https://rawweights.com/blog/mongodb-hackathon.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rawweights.com/blog/mongodb-hackathon.html">
+  <meta property="og:title" content="Every app ranked, one peak of 93 | MongoDB Hackathon">
+  <meta property="og:description" content="Every app I built for the MongoDB hackathon, ranked by score, with what flopped and what finally moved the needle.">
+  <meta property="og:image" content="https://rawweights.com/images/mongodb-hackathon-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="628">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script>(function(){var t=localStorage.getItem('rw-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+
+  <link rel="stylesheet" href="../includes/brand.css">
+
+  <style>
+    .mh { max-width: 1040px; margin: 0 auto; padding: 0 1rem; }
+    .mh h1, .mh h2, .mh h3 { font-family: var(--rw-font-display); color: var(--rw-text); }
+
+    /* Hero */
+    .mh-hero { padding: 3.5rem 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+    .mh-eyebrow { display: inline-block; font-family: var(--rw-font-display); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--rw-orange); background: var(--rw-orange-light); padding: .3rem .8rem; border-radius: 999px; margin-bottom: 1rem; }
+    .mh-hero h1 { font-size: clamp(2rem, 5vw, 3.3rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; margin: 0 0 1rem; }
+    .mh-hero h1 em { font-style: normal; color: var(--rw-orange); }
+    .mh-hero p { font-size: 1.1rem; color: var(--rw-text-muted); margin: 0; line-height: 1.6; }
+    .mh-media { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--rw-r-lg); border: 1px solid var(--rw-border); background: #000; display: block; overflow: hidden; }
+    .mh-media iframe, .mh-media video { width: 100%; height: 100%; border: 0; display: block; }
+
+    /* Stats */
+    .mh-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin: 1.5rem 0 0; }
+    .mh-stat { background: var(--rw-bg-alt); border: 1px solid var(--rw-border); border-radius: var(--rw-r-md); padding: 1rem; text-align: center; }
+    .mh-stat b { display: block; font-family: var(--rw-font-display); font-size: 2rem; line-height: 1; color: var(--rw-orange); }
+    .mh-stat span { font-size: .8rem; color: var(--rw-text-muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+
+    .mh-sec { margin: 3.5rem 0 0; }
+    .mh-sec > h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; margin: 0 0 .5rem; }
+    .mh-sub { color: var(--rw-text-muted); margin: 0 0 1.25rem; font-size: .98rem; line-height: 1.6; }
+    .mh-sub a { color: var(--rw-orange); font-weight: 600; }
+
+    /* Carousel */
+    .mh-car-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; }
+    .mh-car-ctrl { display: flex; gap: .5rem; }
+    .mh-btn { font: inherit; font-family: var(--rw-font-display); font-weight: 700; font-size: 1rem; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--rw-border); background: var(--rw-bg); color: var(--rw-text); cursor: pointer; }
+    .mh-btn:hover { border-color: var(--rw-orange); color: var(--rw-orange); }
+    .mh-btn:focus-visible, .mh-open:focus-visible, .mh-track:focus-visible { outline: 3px solid var(--rw-indigo); outline-offset: 2px; }
+    .mh-count { font-size: .85rem; color: var(--rw-text-muted); font-weight: 600; }
+    .mh-track { list-style: none; margin: 0; padding: .25rem .1rem 1rem; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: .1rem; }
+    .mh-app { flex: 0 0 min(300px, 82%); scroll-snap-align: start; background: var(--rw-bg-alt); border: 1px solid var(--rw-border); border-radius: var(--rw-r-md); padding: 1.1rem; display: flex; flex-direction: column; gap: .6rem; }
+    .mh-app:nth-child(-n+3) { border-color: var(--rw-orange); }
+    .mh-rank { display: flex; justify-content: space-between; align-items: baseline; }
+    .mh-rank b { font-family: var(--rw-font-display); font-size: .85rem; color: var(--rw-orange); letter-spacing: .06em; }
+    .mh-total { font-family: var(--rw-font-display); font-weight: 800; font-size: 1.9rem; color: var(--rw-text); line-height: 1; }
+    .mh-total small { font-size: .75rem; color: var(--rw-text-subtle); font-weight: 600; }
+    .mh-app h3 { font-size: 1.2rem; margin: 0; }
+    .mh-app p { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--rw-text-muted); flex: 1; }
+    .mh-scores { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .mh-scores span { font-size: .75rem; padding: .2rem .55rem; border-radius: 999px; background: var(--rw-bg); border: 1px solid var(--rw-border); color: var(--rw-text-muted); }
+    .mh-scores b { color: var(--rw-text); }
+    .mh-feat { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+    .mh-feat li { font-size: .7rem; padding: .15rem .5rem; border-radius: 999px; background: var(--rw-indigo-light); color: var(--rw-text); }
+    .mh-feat li.none { background: transparent; color: var(--rw-text-subtle); border: 1px dashed var(--rw-border); }
+    .mh-open { color: var(--rw-orange); font-weight: 700; font-size: .9rem; text-decoration: none; }
+    .mh-open:hover { text-decoration: underline; }
+
+    /* Story */
+    .mh-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .mh-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .mh-card { background: var(--rw-bg-alt); border: 1px solid var(--rw-border); border-radius: var(--rw-r-md); padding: 1.25rem; }
+    .mh-card h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+    .mh-card p, .mh-card li { font-size: .95rem; color: var(--rw-text-muted); line-height: 1.6; }
+    .mh-card p { margin: 0; }
+    .mh-card ul { margin: 0; padding-left: 1.1rem; }
+    .mh-card li { margin-bottom: .4rem; }
+    .mh-card li b, .mh-card p b { color: var(--rw-text); }
+    .mh-card .mh-pill { display: inline-block; font-family: var(--rw-font-display); font-size: .75rem; font-weight: 800; color: var(--rw-orange); margin-bottom: .35rem; letter-spacing: .05em; text-transform: uppercase; }
+    .mh-lesson { margin-top: 1rem; background: var(--rw-indigo-light); border: 1px solid rgba(99,102,241,.3); border-radius: var(--rw-r-md); padding: 1.1rem 1.4rem; font-family: var(--rw-font-display); font-weight: 700; font-size: 1.15rem; color: var(--rw-text); line-height: 1.4; }
+    .mh-lesson small { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--rw-indigo); margin-bottom: .35rem; }
+
+    .mh-thanks { margin: 3rem 0; padding: 1.25rem; border-radius: var(--rw-r-md); background: var(--rw-bg-alt); border: 1px solid var(--rw-border); text-align: center; color: var(--rw-text-muted); font-size: .95rem; line-height: 1.7; }
+    .mh-thanks strong { color: var(--rw-text); }
+
+    @media (max-width: 780px) {
+      .mh-hero, .mh-2, .mh-3 { grid-template-columns: 1fr; }
+      .mh-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) { .mh-track { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+
+<div id="rw-nav"></div>
+<script src="../includes/rw-nav.js?v=20261203"></script>
+
+<div class="mh">
+
+  <header class="mh-hero">
+    <div>
+      <span class="mh-eyebrow">MongoDB hackathon &middot; Build recap</span>
+      <h1>I maxed out the 10-app limit.<br><em>I still didn't hit #1.</em></h1>
+      <p>I peaked at 93 out of 100. Chasing the last few points taught me more than any tutorial. Here is every app, ranked.</p>
+    </div>
+    <div class="mh-media" id="mh-media">
+      <!-- Set LINKEDIN_URN in the script below once the video is posted; until then the local copy plays. -->
+      <video controls playsinline preload="metadata" src="../images/videos/mongodb-hackathon-recap.mp4" aria-label="MongoDB hackathon recap video"></video>
+    </div>
+  </header>
+
+  <div class="mh-stats" aria-label="Summary">
+    <div class="mh-stat"><b>2</b><span>Accounts used</span></div>
+    <div class="mh-stat"><b>93</b><span>Peak score</span></div>
+    <div class="mh-stat"><b>10</b><span>App limit per account</span></div>
+    <div class="mh-stat"><b>4/10</b><span>Lowest build score</span></div>
+  </div>
+
+  <!-- ===== Ranked carousel ===== -->
+  <section class="mh-sec" aria-labelledby="rank-h">
+    <h2 id="rank-h">Every app, in rank order</h2>
+    <p class="mh-sub">Total is Idea + Build (implementation) + Strategy (build strategy), as shown on each app's score card. Ties are ordered by Idea score. Each card links to the live app. The limit was 10 apps per account, and I built on two accounts, so this list covers both.</p>
+
+    <div class="mh-car-head">
+      <span class="mh-count" id="mh-count" aria-live="polite">Rank #1</span>
+      <div class="mh-car-ctrl">
+        <button class="mh-btn" id="mh-prev" type="button" aria-label="Previous app">&#8249;</button>
+        <button class="mh-btn" id="mh-next" type="button" aria-label="Next app">&#8250;</button>
+      </div>
+    </div>
+    <ol class="mh-track" id="mh-track" tabindex="0" aria-label="Apps ranked by total score">
+        <li class="mh-app" id="app-1" aria-label="Rank 1: Basin Pulse">
+          <div class="mh-rank"><b>#1</b><span class="mh-total">93<small>/100</small></span></div>
+          <h3>Basin Pulse</h3>
+          <p>A public-health wastewater surveillance desk that adjusts raw lab virus counts for heavy-rain stormwater dilution so cities can spot outbreaks days early.</p>
+          <div class="mh-scores"><span>Idea <b>78</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Embedded documents</li><li>Geospatial</li><li>TTL indexes</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/840ebc09-98e8-4712-8ff7-3b82c8a9e60e/basin-pulse/" target="_blank" rel="noopener">Open Basin Pulse &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-2" aria-label="Rank 2: Apron Vector">
+          <div class="mh-rank"><b>#2</b><span class="mh-total">92<small>/100</small></span></div>
+          <h3>Apron Vector</h3>
+          <p>An airport ramp and de-icing turnaround bench where ground leads check wingtip clearances, weather/holdover timers, and nearby de-icing pads before clearing pushback.</p>
+          <div class="mh-scores"><span>Idea <b>77</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/8a11b68b-282f-4a58-91a0-181b9bd9ba9e/apron-vector/" target="_blank" rel="noopener">Open Apron Vector &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-3" aria-label="Rank 3: Tap Guard">
+          <div class="mh-rank"><b>#3</b><span class="mh-total">89<small>/100</small></span></div>
+          <h3>Tap Guard</h3>
+          <p>A school drinking-water lead audit desk comparing &quot;first-draw&quot; vs. &quot;flushed&quot; samples to catch hidden lead spikes caused by water sitting in pipes overnight or over weekends.</p>
+          <div class="mh-scores"><span>Idea <b>74</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Geospatial</li><li>Time series</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/536a567e-fc56-4aa2-8eae-1e0c6b70147f/tap-guard/" target="_blank" rel="noopener">Open Tap Guard &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-4" aria-label="Rank 4: Blind Plug">
+          <div class="mh-rank"><b>#4</b><span class="mh-total">88<small>/100</small></span></div>
+          <h3>Blind Plug</h3>
+          <p>A heat-exchanger repair bench that flips between the front (inlet) and back (outlet) tube faces so crews don&#x27;t accidentally plug a healthy tube and leave a corroded one open to burst.</p>
+          <div class="mh-scores"><span>Idea <b>78</b></span><span>Build <b>10</b></span><span>Strategy <b>0</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Embedded documents</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/74dbc715-d13b-4796-87b3-cca9211ea3ea/blind-plug/" target="_blank" rel="noopener">Open Blind Plug &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-5" aria-label="Rank 5: Grip Loop">
+          <div class="mh-rank"><b>#5</b><span class="mh-total">88<small>/100</small></span></div>
+          <h3>Grip Loop</h3>
+          <p>A ski-lift/gondola morning opening bench where crews match painted cabin numbers to swappable cable-grip serials on a rotating rope dial so no overdue grip goes back on the line.</p>
+          <div class="mh-scores"><span>Idea <b>76</b></span><span>Build <b>10</b></span><span>Strategy <b>2</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/7a01c9ac-fd53-4ee5-bf8d-7df67832d435/grip-loop/" target="_blank" rel="noopener">Open Grip Loop &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-6" aria-label="Rank 6: Hollow Street">
+          <div class="mh-rank"><b>#6</b><span class="mh-total">88<small>/100</small></span></div>
+          <h3>Hollow Street</h3>
+          <p>A municipal street-engineer triage desk combining pavement crack photos, nearby aging pipes, 30-day pressure/settlement trends, and 311 logs to flag hidden sinkholes.</p>
+          <div class="mh-scores"><span>Idea <b>73</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Geospatial</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/169ec286-d4dd-44b7-aeba-d639d1c68b0e/hollow-street/" target="_blank" rel="noopener">Open Hollow Street &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-7" aria-label="Rank 7: Bumper Left">
+          <div class="mh-rank"><b>#7</b><span class="mh-total">87<small>/100</small></span></div>
+          <h3>Bumper Left</h3>
+          <p>An electric school-bus yard rollout bench that flips left/right between the driver&#x27;s seat and a mechanic standing at the front bumper so crews pull the right overheating battery pack.</p>
+          <div class="mh-scores"><span>Idea <b>72</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Embedded documents</li><li>Geospatial</li><li>Time series</li><li>TTL indexes</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/56a86b00-171e-4c05-85a6-eb9c9b0a14a6/bumper-left/" target="_blank" rel="noopener">Open Bumper Left &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-8" aria-label="Rank 8: Slack Anchor">
+          <div class="mh-rank"><b>#8</b><span class="mh-total">86<small>/100</small></span></div>
+          <h3>Slack Anchor</h3>
+          <p>A harbor oil-boom containment bench with a compass-declination dial (Magnetic vs. True North) and tide slider so floating barriers don&#x27;t drift into ferry lanes or leave gaps toward the marsh.</p>
+          <div class="mh-scores"><span>Idea <b>73</b></span><span>Build <b>10</b></span><span>Strategy <b>3</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Embedded documents</li><li>Geospatial</li><li>TTL indexes</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/b4d3135b-d7bb-499a-b943-0a00f1381ba8/slack-anchor/" target="_blank" rel="noopener">Open Slack Anchor &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-9" aria-label="Rank 9: Sol Rack">
+          <div class="mh-rank"><b>#9</b><span class="mh-total">85<small>/100</small></span></div>
+          <h3>Sol Rack</h3>
+          <p>An uncrewed Mars solar-GPU data center planner where Earth teams track dust storms, balance compute against nighttime heater reserves, and queue delayed overrides for autonomous mistakes.</p>
+          <div class="mh-scores"><span>Idea <b>76</b></span><span>Build <b>4</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Embedded documents</li><li>Time series</li><li>TTL indexes</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/8afa201f-60f4-4620-93ed-cea2ec80b8c3/sol-rack/" target="_blank" rel="noopener">Open Sol Rack &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-10" aria-label="Rank 10: Pavilion End">
+          <div class="mh-rank"><b>#10</b><span class="mh-total">85<small>/100</small></span></div>
+          <h3>Pavilion End</h3>
+          <p>A cricket scorer and junior shot-direction bench with a 360° wagon wheel that flips bowling ends and batter stance to show how a single mis-plotted ball changes team, personal, ground, and world records.</p>
+          <div class="mh-scores"><span>Idea <b>71</b></span><span>Build <b>9</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/7ce78bfb-0bd0-4891-a900-b5a35b99ecb0/pavilion-end/" target="_blank" rel="noopener">Open Pavilion End &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-11" aria-label="Rank 11: Pan Scale">
+          <div class="mh-rank"><b>#11</b><span class="mh-total">83<small>/100</small></span></div>
+          <h3>Pan Scale</h3>
+          <p>A banquet and catering kitchen prep bench that scales recipes, compares per-guest vs. per-table counts, checks full vs. half pans, and flags allergen conflicts before service waves start.</p>
+          <div class="mh-scores"><span>Idea <b>71</b></span><span>Build <b>10</b></span><span>Strategy <b>2</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/42965256-3111-4e8c-8895-5cc795de4f6a/pan-scale/" target="_blank" rel="noopener">Open Pan Scale &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-12" aria-label="Rank 12: SB122Triage">
+          <div class="mh-rank"><b>#12</b><span class="mh-total">80<small>/100</small></span></div>
+          <h3>SB122Triage</h3>
+          <p>Audits pasted SaaS invoices, quotes, and SKU lists against California&#x27;s SB 122 sales tax rules to flag taxable items, unbundling opportunities, and compliance triggers.</p>
+          <div class="mh-scores"><span>Idea <b>66</b></span><span>Build <b>10</b></span><span>Strategy <b>4</b></span></div>
+          <ul class="mh-feat"><li class="none">Feature list not recorded</li></ul>
+          <a class="mh-open" href="https://www.mongodb-build-lab.com/ae/apps/63855469-d46a-468d-8aac-8035949627bb/sb122triage/" target="_blank" rel="noopener">Open SB122Triage &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-13" aria-label="Rank 13: MintDiff">
+          <div class="mh-rank"><b>#13</b><span class="mh-total">80<small>/100</small></span></div>
+          <h3>MintDiff</h3>
+          <p>Compares a secondhand item (electronics, tools, bikes, lenses) against its clean baseline spec and photos to spot defects and calculate a fair price.</p>
+          <div class="mh-scores"><span>Idea <b>65</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Embedded documents</li><li>Time series</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/e1c481e2-8372-446c-bdb3-191adb02107c/mintdiff/" target="_blank" rel="noopener">Open MintDiff &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-14" aria-label="Rank 14: ShelfClock">
+          <div class="mh-rank"><b>#14</b><span class="mh-total">79<small>/100</small></span></div>
+          <h3>ShelfClock</h3>
+          <p>Tracks live countdowns on expiring food and care-kit drops, showing safe minutes left and matching them to nearby shelters on a proximity map in miles or kilometers.</p>
+          <div class="mh-scores"><span>Idea <b>64</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Geospatial</li><li>Time series</li><li>TTL indexes</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/b60ffd16-c44c-417c-bbb5-e60a7aece5a5/shelfclock/" target="_blank" rel="noopener">Open ShelfClock &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-15" aria-label="Rank 15: CurfewCart">
+          <div class="mh-rank"><b>#15</b><span class="mh-total">78<small>/100</small></span></div>
+          <h3>CurfewCart</h3>
+          <p>Connects neighbors, cafés, and volunteers to nearby open food pantries so closing-time surplus food gets rescued before spoilage timers run out, paired with a live crisis ticker and a timed dispatch game.</p>
+          <div class="mh-scores"><span>Idea <b>63</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Aggregation</li><li>Geospatial</li><li>TTL indexes</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/e97c24db-7df2-4d16-87c6-10c7c4718517/curfewcart/" target="_blank" rel="noopener">Open CurfewCart &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-16" aria-label="Rank 16: ConsentGate">
+          <div class="mh-rank"><b>#16</b><span class="mh-total">75<small>/100</small></span></div>
+          <h3>ConsentGate</h3>
+          <p>A cookie-banner and GDPR consent compliance checker built around declared metadata.</p>
+          <div class="mh-scores"><span>Idea <b>62</b></span><span>Build <b>10</b></span><span>Strategy <b>3</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Embedded documents</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/ca7f8e07-e849-42f8-9e9c-302dd79a4340/consentgate/" target="_blank" rel="noopener">Open ConsentGate &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-17" aria-label="Rank 17: BreakerMap">
+          <div class="mh-rank"><b>#17</b><span class="mh-total">74<small>/100</small></span></div>
+          <h3>BreakerMap</h3>
+          <p>Helps homeowners map recorded electrical panel wiring, see which outlets and GFCIs share a circuit, estimate appliance loads, and log breaker trips.</p>
+          <div class="mh-scores"><span>Idea <b>62</b></span><span>Build <b>10</b></span><span>Strategy <b>2</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Aggregation</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/9de22c7a-8ca6-439a-8d46-6694bd3bf916/breakermap/" target="_blank" rel="noopener">Open BreakerMap &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-18" aria-label="Rank 18: LabelBridge">
+          <div class="mh-rank"><b>#18</b><span class="mh-total">73<small>/100</small></span></div>
+          <h3>LabelBridge</h3>
+          <p>Turns a photo or typed ingredient list from US, UK, EU, or Indian food packaging into plain wording, a baseline comparison, and allergy/diet flags.</p>
+          <div class="mh-scores"><span>Idea <b>58</b></span><span>Build <b>10</b></span><span>Strategy <b>5</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li><li>Embedded documents</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/a16459fa-ca20-401a-a0f9-90b8608d1e68/labelbridge/" target="_blank" rel="noopener">Open LabelBridge &rarr;</a>
+        </li>
+        <li class="mh-app" id="app-19" aria-label="Rank 19: GeoCosmo3D">
+          <div class="mh-rank"><b>#19</b><span class="mh-total">64<small>/100</small></span></div>
+          <h3>GeoCosmo3D</h3>
+          <p>An animated 2D space-exploration and planet-crafting app for kids to inspect planets, launch custom worlds into orbit, and take visual astronomy quizzes.</p>
+          <div class="mh-scores"><span>Idea <b>50</b></span><span>Build <b>10</b></span><span>Strategy <b>4</b></span></div>
+          <ul class="mh-feat"><li>Atlas CRUD</li><li>Hybrid search</li></ul>
+          <a class="mh-open" href="https://apps.mongodb-build-lab.com/apps/877737a2-a617-47c1-887b-ec98ac7fc721/geocosmo3d/" target="_blank" rel="noopener">Open GeoCosmo3D &rarr;</a>
+        </li>
+    </ol>
+  </section>
+
+  <!-- ===== Story ===== -->
+  <section class="mh-sec">
+    <h2>What flopped early</h2>
+    <p class="mh-sub">I started with broad, familiar ideas. They were fine apps, some genuinely useful, but automated scoring treated them like templates or novelties.</p>
+    <div class="mh-3">
+      <div class="mh-card"><span class="mh-pill">73</span><h3>LabelBridge</h3><p>A food-label translator. Useful, and familiar to every judge.</p></div>
+      <div class="mh-card"><span class="mh-pill">75</span><h3>ConsentGate</h3><p>A cookie and consent checker. Another idea the scoring had seen before.</p></div>
+      <div class="mh-card"><span class="mh-pill">64</span><h3>GeoCosmo3D</h3><p>A kids' space explorer. My lowest score of the set.</p></div>
+    </div>
+  </section>
+
+  <section class="mh-sec">
+    <h2>What finally moved the needle</h2>
+    <p class="mh-sub">I stopped building generic AI wrappers and started looking for real, irreversible mistakes where two perspectives collide.</p>
+    <div class="mh-2">
+      <div class="mh-card"><h3>Blind Plug <span class="mh-pill">Idea 78</span></h3><p>Flip between the front and back tube faces of a heat exchanger so crews don't plug the wrong pipe.</p></div>
+      <div class="mh-card"><h3>Grip Loop <span class="mh-pill">Idea 76</span></h3><p>Match gondola cabin numbers to swappable cable-grip serials before morning launch.</p></div>
+      <div class="mh-card"><h3>Apron Vector <span class="mh-pill">92 total</span></h3><p>Airport ramp de-icing holdover windows and wingtip clearances.</p></div>
+      <div class="mh-card"><h3>Basin Pulse <span class="mh-pill">93 total, my peak</span></h3><p>Adjust raw wastewater virus lab counts for heavy-rain stormwater dilution, so public-health teams spot outbreaks days early.</p></div>
+    </div>
+  </section>
+
+  <section class="mh-sec">
+    <h2>Where I hit the wall</h2>
+    <p class="mh-sub">I tried to reverse-engineer the perfect prompt. It did not work.</p>
+    <div class="mh-3">
+      <div class="mh-card"><h3>Hollow Street</h3><p>Sinkhole triage. Feasibility checks hit it, and it dropped to <b>73</b> on Idea once the prompt filled up with "simulated demo" disclaimers.</p></div>
+      <div class="mh-card"><h3>Sol Rack</h3><p>An uncrewed Mars solar-GPU data center. <b>76</b> on Idea, then <b>4/10</b> on Implementation because the scope got too clever for its own good.</p></div>
+      <div class="mh-card"><h3>Tap Guard</h3><p>School drinking-water lead stagnation. A real EPA problem that cleared feasibility, and still landed at <b>74</b> on Idea.</p></div>
+    </div>
+    <div class="mh-lesson"><small>The takeaway</small>When a judge or rubric has 5 seconds to understand your app, obvious real-world stakes beat clever prompts every time. Speculative scenarios and over-engineered features don't close the gap. Clear impact and a clean build do.</div>
+  </section>
+
+  <div class="mh-thanks">
+    Thank you to the <strong>MongoDB</strong> team for the regular meetups and office hours.<br>
+    All personal projects, built on my own time using only public and synthetic data.
+  </div>
+
+</div>
+
+<div id="rw-footer" data-linkedin="" data-related='[]'></div>
+<script src="../includes/rw-footer.js?v=20261107"></script>
+
+<script>
+(function () {
+  // Paste the numeric id from the LinkedIn post (urn:li:ugcPost:<id> or urn:li:activity:<id>) to swap in the LinkedIn embed.
+  var LINKEDIN_URN = '';   // e.g. 'urn:li:ugcPost:1234567890123456789'
+  if (LINKEDIN_URN) {
+    var m = document.getElementById('mh-media');
+    var f = document.createElement('iframe');
+    f.src = 'https://www.linkedin.com/embed/feed/update/' + LINKEDIN_URN;
+    f.title = 'MongoDB hackathon recap on LinkedIn';
+    f.setAttribute('allowfullscreen', '');
+    f.loading = 'lazy';
+    m.replaceChildren(f);
+  }
+
+  var track = document.getElementById('mh-track');
+  var cards = track.querySelectorAll('.mh-app');
+  var count = document.getElementById('mh-count');
+  function step(dir) {
+    var w = cards[0].getBoundingClientRect().width + 16;
+    track.scrollBy({ left: dir * w, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  document.getElementById('mh-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('mh-next').addEventListener('click', function () { step(1); });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  function update() {
+    var w = cards[0].getBoundingClientRect().width + 16;
+    var i = Math.min(cards.length, Math.round(track.scrollLeft / w) + 1);
+    count.textContent = 'Rank #' + i;
+  }
+  track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+})();
+</script>
+
+</body>
+</html>

@@ -16,6 +16,15 @@
   window.SITE_CONTENT = {
     articles: [
       {
+        title: "I Maxed Out the 10-App Limit and Still Didn't Hit #1",
+        excerpt: "Every app I built for the MongoDB hackathon, ranked by score. What flopped, what finally moved the needle, and why obvious real-world stakes beat clever prompts. Peak score: 93.",
+        date: "Dec 18, 2026",
+        image: "./images/mongodb-hackathon-og.png",
+        type: "Blog",
+        link: "https://rawweights.com/blog/mongodb-hackathon.html",
+        linkedin: null
+      },
+      {
         title: "Plan B Kit: Every Repair Guide Assumes the Job Goes Right",
         excerpt: "Plan B Kit: photograph a home repair and get the tools, what usually goes wrong halfway, the cheap rescue tool to buy on the same trip, and when to stop and call a pro. The idea, the build, and the three bugs that hid behind each other.",
         date: "Dec 17, 2026",
