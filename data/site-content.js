@@ -16,8 +16,8 @@
   window.SITE_CONTENT = {
     articles: [
       {
-        title: "I Maxed Out the 10-App Limit and Still Didn't Hit #1",
-        excerpt: "Every app I built for the MongoDB hackathon, ranked by score. What flopped, what finally moved the needle, and why obvious real-world stakes beat clever prompts. Peak score: 93.",
+        title: "I Maxed Out the 10-App Limit. There Is Still a Lot to Learn from the Leaderboard",
+        excerpt: "Every app I built for the MongoDB hackathon, ranked by score. What flopped, what finally moved the needle, and what I can learn from the people ahead of me. Peak score: 93.",
         date: "Dec 18, 2026",
         image: "./images/mongodb-hackathon-og.png",
         type: "Blog",

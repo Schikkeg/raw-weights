@@ -1,6 +1,6 @@
 ---
 title: "Every App Ranked, One Peak of 93 | MongoDB Hackathon | RawWeights"
-description: "I maxed out a hackathon's 10-app limit and still didn't hit #1. All my apps ranked by score, what flopped, what worked, and why obvious real-world stakes beat clever prompts."
+description: "I maxed out the MongoDB hackathon's 10-app limit, and there is still a lot to learn from those ahead of me on the leaderboard. All my apps ranked by score, what flopped, and what worked."
 url: "https://rawweights.com/blog/mongodb-hackathon.html"
 type: blog
 date: 2026-12-19
@@ -8,7 +8,7 @@ date: 2026-12-19
 
 # Every App Ranked, One Peak of 93 | MongoDB Hackathon
 
-> I maxed out a hackathon's 10-app limit and still didn't hit #1. All my apps ranked by score, what flopped, what worked, and why obvious real-world stakes beat clever prompts.
+> I maxed out the MongoDB hackathon's 10-app limit, and there is still a lot to learn from those ahead of me on the leaderboard. All my apps ranked by score, what flopped, and what worked.
 
 ## Sections
 
